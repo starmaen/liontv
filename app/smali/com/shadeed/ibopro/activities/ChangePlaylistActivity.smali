@@ -2019,22 +2019,6 @@
     :cond_2
     invoke-direct {p0}, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->checkDescription()V
 
-    iget-object p1, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
-
-    invoke-interface {p1}, Ljava/util/List;->size()I
-
-    move-result p1
-
-    if-eqz p1, :cond_no_playlists
-
-    goto :cond_playlists_ready
-
-    :cond_no_playlists
-    const/4 p1, -0x1
-
-    invoke-direct {p0, p1}, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->showAddPlaylistDlgFragment(I)V
-
-    :cond_playlists_ready
     .line 19
     new-instance p1, Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;
 

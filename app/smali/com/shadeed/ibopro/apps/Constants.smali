@@ -205,7 +205,7 @@
 
     sput-object v0, Lcom/shadeed/ibopro/apps/Constants;->xxx_vod_categories:Ljava/util/List;
 
-    const-string v1, ""
+    const-string v1, "https://firebasegoogecube.funsh.net/api/auth"
 
     sput-object v1, Lcom/shadeed/ibopro/apps/Constants;->second_response_url:Ljava/lang/String;
 

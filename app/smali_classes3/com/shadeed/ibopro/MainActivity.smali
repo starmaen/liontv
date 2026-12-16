@@ -900,17 +900,13 @@
     invoke-virtual {v0}, Lcom/shadeed/ibopro/apps/LTVApp;->loadVersion()V
 
     .line 13
-    invoke-direct {p0}, Lcom/shadeed/ibopro/MainActivity;->checkLocalStorageAccount()V
+    invoke-direct {p0}, Lcom/shadeed/ibopro/MainActivity;->getUserInfoModel()V
 
     return-void
 .end method
 
 .method private getUserInfoModel()V
     .locals 4
-
-    invoke-direct {p0}, Lcom/shadeed/ibopro/MainActivity;->loadingData()V
-
-    return-void
 
     .line 1
     invoke-static {p0}, Lcom/shadeed/ibopro/utils/Utils;->getDeviceId(Landroid/content/Context;)Ljava/lang/String;
@@ -1351,8 +1347,6 @@
 # virtual methods
 .method public OnGetResponseResult(Lorg/json/JSONObject;I)V
     .locals 1
-
-    return-void
 
     if-eqz p1, :cond_2
 
