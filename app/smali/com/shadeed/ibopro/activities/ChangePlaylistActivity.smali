@@ -2030,7 +2030,7 @@
     goto :cond_playlists_ready
 
     :cond_no_playlists
-    const/4 p1, 0x0
+    const/4 p1, -0x1
 
     invoke-direct {p0, p1}, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->showAddPlaylistDlgFragment(I)V
 
