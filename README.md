@@ -9,6 +9,8 @@
 - `tools/uber-apk-signer-1.3.0.jar`: أداة المحاذاة والتوقيع والتحقق.
 - `.github/workflows/build.yml`: GitHub Actions لبناء APK ورفعه كـ Artifact.
 
+عند أول تشغيل بدون قوائم محفوظة، تُفتح واجهة إضافة القائمة تلقائياً لإدخال بيانات M3U أو Xtream Codes.
+
 ## البناء محلياً
 
 ```bash
