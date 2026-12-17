@@ -266,6 +266,8 @@
 
     .line 6
     :cond_1
+    invoke-static {v0}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->ensureDefaultPlaylist(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+
     invoke-direct {p0, v0}, Lcom/shadeed/ibopro/MainActivity;->checkAppInfoModel(Lcom/shadeed/ibopro/models/AppInfoModel;)V
 
     goto :goto_0
@@ -313,6 +315,8 @@
     if-eqz v0, :cond_3
 
     invoke-static {v0}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->removePlaceholders(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+
+    invoke-static {v0}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->ensureDefaultPlaylist(Lcom/shadeed/ibopro/models/AppInfoModel;)V
 
     .line 8
     iget-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
@@ -1015,6 +1019,8 @@
     invoke-static {p1}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->restoreLocalPlaylists(Lcom/shadeed/ibopro/models/AppInfoModel;)V
 
     invoke-static {p1}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->removePlaceholders(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+
+    invoke-static {p1}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->ensureDefaultPlaylist(Lcom/shadeed/ibopro/models/AppInfoModel;)V
 
     .line 6
     iget-object p2, p0, Lcom/shadeed/ibopro/MainActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;

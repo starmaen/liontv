@@ -43,3 +43,10 @@
 - `PlaylistUtil`: إضافة `restoreLocalPlaylists` و `removePlaceholders`.
 - `ChangePlaylistActivity$1`: تصحيح شرط إعادة ضبط موضع القائمة بعد الحذف.
 - `BaseActivity$1`: إزالة فحص حالة الحساب (Active/Expired) عند الدخول بقائمة Xtream.
+
+## إصلاحات نسخة 2026-12-17 (تشغيل مباشر وتحميل القنوات والأفلام بدون تسجيل دخول)
+
+- `PlaylistUtil.removePlaceholders`: تصحيح شرط الحلقة المقلوب (`if-ltz` إلى `if-gez`)؛ كان لا يحذف قائمة `Login` الفارغة، وكان يسبب خطأ فهرس عند القائمة الفارغة.
+- `PlaylistUtil.ensureDefaultPlaylist`: إضافة قائمة افتراضية باسم `Lion TV` عند عدم وجود قوائم، وهي قائمة Xtream لمصدر مجاني مفتوح (IPTV Nexus) يعطي القنوات والأفلام والمسلسلات بدون حساب.
+- `MainActivity.OnGetResponseResult` و `checkLocalStorageAccount`: استدعاء `ensureDefaultPlaylist` بعد حذف القوائم الفارغة، في جميع مسارات بدء التشغيل.
+- `APIService`: إزالة `&category_id=*` من طلبات `get_live_streams` و `get_vod_streams` و `get_series` حتى يرجع المصدر القوائم كاملة (كان يرجع قائمة فارغة).

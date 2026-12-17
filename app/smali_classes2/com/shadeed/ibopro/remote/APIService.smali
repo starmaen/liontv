@@ -231,7 +231,7 @@
     .end annotation
 
     .annotation runtime Lretrofit2/http/GET;
-        value = "/player_api.php?action=get_live_streams&category_id=*"
+        value = "/player_api.php?action=get_live_streams"
     .end annotation
 .end method
 
@@ -347,7 +347,7 @@
     .end annotation
 
     .annotation runtime Lretrofit2/http/GET;
-        value = "/player_api.php?action=get_series&category_id=*"
+        value = "/player_api.php?action=get_series"
     .end annotation
 .end method
 
@@ -570,6 +570,6 @@
     .end annotation
 
     .annotation runtime Lretrofit2/http/GET;
-        value = "/player_api.php?action=get_vod_streams&category_id=*"
+        value = "/player_api.php?action=get_vod_streams"
     .end annotation
 .end method

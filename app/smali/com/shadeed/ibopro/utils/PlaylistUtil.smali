@@ -150,7 +150,7 @@
     add-int/lit8 v1, v1, -0x1
 
     :cond_rp_loop
-    if-ltz v1, :cond_rp_body
+    if-gez v1, :cond_rp_body
 
     return-void
 
@@ -206,4 +206,54 @@
     add-int/lit8 v1, v1, -0x1
 
     goto :cond_rp_loop
+.end method
+
+.method public static ensureDefaultPlaylist(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+    .locals 4
+
+    if-nez p0, :edp_end
+
+    invoke-virtual {p0}, Lcom/shadeed/ibopro/models/AppInfoModel;->getResult()Ljava/util/List;
+
+    move-result-object v0
+
+    if-nez v0, :edp_check
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-virtual {p0, v0}, Lcom/shadeed/ibopro/models/AppInfoModel;->setResult(Ljava/util/List;)V
+
+    :edp_check
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-lez v1, :edp_end
+
+    new-instance v1, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
+
+    invoke-direct {v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;-><init>()V
+
+    const-string v2, "1"
+
+    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setId(Ljava/lang/String;)V
+
+    const-string v2, "Lion TV"
+
+    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setName(Ljava/lang/String;)V
+
+    const-string v2, "xc"
+
+    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setType(Ljava/lang/String;)V
+
+    const-string v2, "https://iptv-nexus-xtream.bulutworks.workers.dev/get.php?username=lion&password=lion&type=m3u_plus&output=ts"
+
+    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setUrl(Ljava/lang/String;)V
+
+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :edp_end
+    return-void
 .end method
