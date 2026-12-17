@@ -527,9 +527,21 @@
 
     invoke-virtual {v0, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    const/16 v1, 0x8
+
     iget-object v0, p0, Lcom/shadeed/ibopro/activities/HomeActivity;->ly_account:Landroidx/constraintlayout/widget/ConstraintLayout;
 
-    const/16 v1, 0x8
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/HomeActivity;->txt_time:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const v0, 0x7f0b0430
+
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
@@ -729,7 +741,7 @@
 .end method
 
 .method private showAccountDlgFragment()V
-    .locals 4
+    .locals 0
 
     return-void
 .end method
@@ -889,7 +901,7 @@
 .end method
 
 .method private syncParentControl()V
-    .locals 3
+    .locals 0
 
     return-void
 .end method

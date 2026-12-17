@@ -49,9 +49,8 @@
 .end method
 
 .method public onOkClick()V
-    .locals 4
+    .locals 3
 
-    .line 1
     iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity$1;->val$dlgFragment:Lcom/shadeed/ibopro/dlgfragment/ExitDlgFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/DialogFragment;->dismiss()V
@@ -60,26 +59,49 @@
 
     iget-object v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
 
+    if-nez v1, :cond_del1
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
+
+    :cond_del1
     iget-object v2, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity$1;->val$selectedModel:Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
 
     invoke-interface {v1, v2}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
 
+    iget v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->playlist_position:I
+
+    iget-object v2, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_delpos
+
+    const/4 v1, 0x0
+
+    iput v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->playlist_position:I
+
+    iget-object v2, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
+
+    invoke-virtual {v2, v1}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->setSharedPreferencePlaylistPosition(I)V
+
+    :cond_delpos
     iget-object v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
 
-    if-eqz v1, :local_new_app_info
+    if-nez v1, :cond_del2
 
-    goto :local_app_info_ready
-
-    :local_new_app_info
     new-instance v1, Lcom/shadeed/ibopro/models/AppInfoModel;
 
     invoke-direct {v1}, Lcom/shadeed/ibopro/models/AppInfoModel;-><init>()V
 
     iput-object v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
 
-    :local_app_info_ready
-    iget-object v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
-
+    :cond_del2
     iget-object v2, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
 
     invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel;->setResult(Ljava/util/List;)V
@@ -98,59 +120,7 @@
 
     invoke-static {v1}, Lcom/shadeed/ibopro/utils/Utils;->saveToFile(Lcom/shadeed/ibopro/models/AppInfoModel;)V
 
-    iget-object v1, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->portalAdapter:Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;
-
-    iget-object v0, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
-
-    invoke-virtual {v1, v0}, Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;->setData(Ljava/util/List;)V
-
-    return-void
-
-    .line 2
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity$1;->this$0:Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;
-
-    iget-object v0, v0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->getSharedPreferenceMacAddress()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity$1;->val$selectedModel:Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
-
-    invoke-virtual {v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getId()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v0, v1}, Lcom/shadeed/ibopro/utils/Security;->getDeleteData(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 3
-    new-instance v1, Lcom/shadeed/ibopro/remote/GetDataRequest;
-
-    iget-object v2, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity$1;->this$0:Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;
-
-    const/16 v3, 0x7d0
-
-    invoke-direct {v1, v2, v3}, Lcom/shadeed/ibopro/remote/GetDataRequest;-><init>(Landroid/content/Context;I)V
-
-    .line 4
-    invoke-static {v0}, Lcom/shadeed/ibopro/utils/Security;->getJsonData(Ljava/lang/String;)Lorg/json/JSONObject;
-
-    move-result-object v0
-
-    sget-object v2, Lcom/shadeed/ibopro/apps/Constants;->second_delete_url:Ljava/lang/String;
-
-    invoke-virtual {v1, v0, v2}, Lcom/shadeed/ibopro/remote/GetDataRequest;->getResponse(Lorg/json/JSONObject;Ljava/lang/String;)V
-
-    .line 5
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity$1;->this$0:Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;
-
-    invoke-virtual {v1, v0}, Lcom/shadeed/ibopro/remote/GetDataRequest;->setOnGetResponseListener(Lcom/shadeed/ibopro/remote/GetDataRequest$OnGetResponseListener;)V
+    invoke-static {v0}, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->access$000(Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;)V
 
     return-void
 .end method

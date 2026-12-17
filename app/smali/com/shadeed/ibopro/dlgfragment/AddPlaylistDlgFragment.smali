@@ -161,6 +161,28 @@
 .method private addPlaylist(Ljava/lang/String;)V
     .locals 4
 
+    iget-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
+
+    if-nez v0, :cond_init_list
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
+
+    :cond_init_list
+    iget-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    if-nez v0, :cond_init_info
+
+    new-instance v0, Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    invoke-direct {v0}, Lcom/shadeed/ibopro/models/AppInfoModel;-><init>()V
+
+    iput-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    :cond_init_info
     const-string v0, "general"
 
     .line 1
@@ -412,146 +434,106 @@
 
     .line 20
     :cond_4
-    new-instance v0, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
+    iget-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
 
-    invoke-direct {v0}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;-><init>()V
+    if-nez v0, :cond_local_info
 
-    if-eqz p1, :local_new_id
+    new-instance v0, Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    invoke-direct {v0}, Lcom/shadeed/ibopro/models/AppInfoModel;-><init>()V
+
+    iput-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    :cond_local_info
+    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
+
+    if-nez v1, :cond_local_list
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
+
+    :cond_local_list
+    new-instance v2, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
+
+    invoke-direct {v2}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;-><init>()V
+
+    if-eqz p1, :cond_local_newid
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
-    move-result v1
+    move-result v3
 
-    if-eqz v1, :local_new_id
+    if-eqz v3, :cond_local_newid
 
-    invoke-virtual {v0, p1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setId(Ljava/lang/String;)V
+    move-object v3, p1
 
-    goto :local_id_ready
+    goto :cond_local_idready
 
-    :local_new_id
+    :cond_local_newid
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
-    move-result-object v1
+    move-result-object v3
 
-    invoke-virtual {v1}, Ljava/util/UUID;->toString()Ljava/lang/String;
+    invoke-virtual {v3}, Ljava/util/UUID;->toString()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v3
 
-    invoke-virtual {v0, v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setId(Ljava/lang/String;)V
+    :cond_local_idready
+    invoke-virtual {v2, v3}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setId(Ljava/lang/String;)V
 
-    :local_id_ready
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistName:Ljava/lang/String;
+    iget-object v3, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistName:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setName(Ljava/lang/String;)V
+    invoke-virtual {v2, v3}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setName(Ljava/lang/String;)V
 
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistUrl:Ljava/lang/String;
+    iget-object v3, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistUrl:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setUrl(Ljava/lang/String;)V
-
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistType:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setType(Ljava/lang/String;)V
-
-    iget v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlist_position:I
-
-    const/4 v2, -0x1
-
-    if-ne v1, v2, :local_update_playlist
-
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
-
-    invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :local_save_playlist
-
-    :local_update_playlist
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
-
-    iget v2, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlist_position:I
-
-    invoke-interface {v1, v2, v0}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
-
-    :local_save_playlist
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    if-eqz v1, :local_new_app_info
-
-    goto :local_app_info_ready
-
-    :local_new_app_info
-    new-instance v1, Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    invoke-direct {v1}, Lcom/shadeed/ibopro/models/AppInfoModel;-><init>()V
-
-    iput-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    :local_app_info_ready
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    iget-object v2, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
-
-    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel;->setResult(Ljava/util/List;)V
-
-    const/4 v2, 0x2
-
-    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel;->setIs_trial(I)V
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel;->setIs_google_pay(Z)V
-
-    iget-object v2, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->sharedPreferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
-
-    invoke-virtual {v2, v1}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->setSharedPreferenceAppInfo(Lcom/shadeed/ibopro/models/AppInfoModel;)V
-
-    invoke-static {v1}, Lcom/shadeed/ibopro/utils/Utils;->saveToFile(Lcom/shadeed/ibopro/models/AppInfoModel;)V
-
-    invoke-direct {p0}, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->showSuccessDlg()V
-
-    return-void
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->sharedPreferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->getSharedPreferenceMacAddress()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistName:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistUrl:Ljava/lang/String;
+    invoke-virtual {v2, v3}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setUrl(Ljava/lang/String;)V
 
     iget-object v3, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlistType:Ljava/lang/String;
 
-    invoke-static {v0, p1, v1, v2, v3}, Lcom/shadeed/ibopro/utils/Security;->getAddData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    if-nez v3, :cond_local_type
 
-    move-result-object p1
+    const-string v3, "general"
 
-    .line 21
-    new-instance v0, Lcom/shadeed/ibopro/remote/GetDataRequest;
+    :cond_local_type
+    invoke-virtual {v2, v3}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->setType(Ljava/lang/String;)V
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+    iget v3, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlist_position:I
 
-    move-result-object v1
+    add-int/lit8 v3, v3, 0x1
 
-    const/16 v2, 0x3e8
+    if-nez v3, :cond_local_update
 
-    invoke-direct {v0, v1, v2}, Lcom/shadeed/ibopro/remote/GetDataRequest;-><init>(Landroid/content/Context;I)V
+    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 22
-    invoke-static {p1}, Lcom/shadeed/ibopro/utils/Security;->getJsonData(Ljava/lang/String;)Lorg/json/JSONObject;
+    goto :cond_local_savedlist
 
-    move-result-object p1
+    :cond_local_update
+    iget v3, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->playlist_position:I
 
-    sget-object v1, Lcom/shadeed/ibopro/apps/Constants;->second_create_url:Ljava/lang/String;
+    invoke-interface {v1, v3, v2}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v0, p1, v1}, Lcom/shadeed/ibopro/remote/GetDataRequest;->getResponse(Lorg/json/JSONObject;Ljava/lang/String;)V
+    :cond_local_savedlist
+    invoke-virtual {v0, v1}, Lcom/shadeed/ibopro/models/AppInfoModel;->setResult(Ljava/util/List;)V
 
-    .line 23
-    invoke-virtual {v0, p0}, Lcom/shadeed/ibopro/remote/GetDataRequest;->setOnGetResponseListener(Lcom/shadeed/ibopro/remote/GetDataRequest$OnGetResponseListener;)V
+    const/4 v3, 0x2
+
+    invoke-virtual {v0, v3}, Lcom/shadeed/ibopro/models/AppInfoModel;->setIs_trial(I)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v0, v3}, Lcom/shadeed/ibopro/models/AppInfoModel;->setIs_google_pay(Z)V
+
+    iget-object v3, p0, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->sharedPreferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
+
+    invoke-virtual {v3, v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->setSharedPreferenceAppInfo(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+
+    invoke-static {v0}, Lcom/shadeed/ibopro/utils/Utils;->saveToFile(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+
+    invoke-direct {p0}, Lcom/shadeed/ibopro/dlgfragment/AddPlaylistDlgFragment;->showSuccessDlg()V
 
     return-void
 .end method

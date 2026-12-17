@@ -196,405 +196,21 @@
 .end method
 
 .method private checkAppInfoModel(Lcom/shadeed/ibopro/models/AppInfoModel;)V
-    .locals 11
+    .locals 1
 
-    invoke-direct {p0}, Lcom/shadeed/ibopro/MainActivity;->loadingData()V
-
-    return-void
-
-    .line 1
     invoke-static {p0}, Lcom/shadeed/ibopro/helper/GetSharedInfo;->getWordModel(Landroid/content/Context;)Lcom/shadeed/ibopro/models/WordModels;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
 
-    const/4 v0, 0x0
-
-    .line 2
-    iput v0, p0, Lcom/shadeed/ibopro/MainActivity;->failed_count:I
-
-    .line 3
-    new-instance v1, Ljava/text/SimpleDateFormat;
-
-    const-string/jumbo v2, "yyyy-MM-dd"
-
-    invoke-direct {v1, v2}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
-
-    const-wide/16 v2, 0x0
-
-    .line 4
-    :try_start_0
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->getExpiredDate()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v1, v4}, Ljava/text/DateFormat;->parse(Ljava/lang/String;)Ljava/util/Date;
-
-    move-result-object v1
-
-    .line 5
-    invoke-virtual {v1}, Ljava/util/Date;->getTime()J
-
-    move-result-wide v4
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    :catch_0
-    move-wide v4, v2
-
-    .line 6
-    :goto_0
-    new-instance v1, Ljava/util/Date;
-
-    invoke-direct {v1}, Ljava/util/Date;-><init>()V
-
-    invoke-virtual {v1}, Ljava/util/Date;->getTime()J
-
-    move-result-wide v6
-
-    sub-long v6, v4, v6
-
-    const-wide/32 v8, 0x240c8400
-
-    cmp-long v1, v6, v8
-
-    if-gez v1, :cond_4
-
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->isIs_google_pay()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    goto/16 :goto_3
-
-    .line 7
-    :cond_0
-    new-instance v1, Ljava/util/Date;
-
-    invoke-direct {v1}, Ljava/util/Date;-><init>()V
-
-    invoke-virtual {v1}, Ljava/util/Date;->getTime()J
-
-    move-result-wide v6
-
-    sub-long v6, v4, v6
-
-    const-string v1, " "
-
-    cmp-long v10, v6, v2
-
-    if-lez v10, :cond_2
-
-    new-instance v2, Ljava/util/Date;
-
-    invoke-direct {v2}, Ljava/util/Date;-><init>()V
-
-    invoke-virtual {v2}, Ljava/util/Date;->getTime()J
-
-    move-result-wide v2
-
-    sub-long v2, v4, v2
-
-    cmp-long v6, v2, v8
-
-    if-gez v6, :cond_2
-
-    .line 8
-    new-instance v2, Ljava/util/Date;
-
-    invoke-direct {v2}, Ljava/util/Date;-><init>()V
-
-    invoke-virtual {v2}, Ljava/util/Date;->getTime()J
-
-    move-result-wide v2
-
-    sub-long/2addr v4, v2
-
-    const-wide/16 v2, 0x3e8
-
-    div-long/2addr v4, v2
-
-    const-wide/16 v2, 0xe10
-
-    div-long/2addr v4, v2
-
-    const-wide/16 v2, 0x18
-
-    div-long/2addr v4, v2
-
-    long-to-int v2, v4
-
-    .line 9
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v4, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {v4}, Lcom/shadeed/ibopro/models/WordModels;->getSub_remaining()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {v1}, Lcom/shadeed/ibopro/models/WordModels;->getDays()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 10
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->getResult()Ljava/util/List;
-
-    move-result-object v2
-
-    invoke-interface {v2}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-lez v2, :cond_1
-
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->getResult()Ljava/util/List;
-
-    move-result-object v2
-
-    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getId()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v2, "0"
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    .line 11
-    iget-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/models/WordModels;->getTo_add_manage()Ljava/lang/String;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->description:Ljava/lang/String;
-
-    goto :goto_1
-
-    .line 12
-    :cond_1
-    iget-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/models/WordModels;->getNo_playlist_description()Ljava/lang/String;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->description:Ljava/lang/String;
-
-    .line 13
-    :goto_1
-    iget-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->description:Ljava/lang/String;
-
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->getResult()Ljava/util/List;
-
-    move-result-object p1
-
-    invoke-interface {p1}, Ljava/util/List;->size()I
-
-    move-result p1
-
-    invoke-direct {p0, v1, v0, p1}, Lcom/shadeed/ibopro/MainActivity;->showDescriptionDlgFragment(Ljava/lang/String;Ljava/lang/String;I)V
-
-    goto :goto_4
-
-    .line 14
-    :cond_2
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->getIs_trial()I
-
-    move-result v0
-
-    const/4 v2, 0x1
-
-    if-ne v0, v2, :cond_3
-
-    .line 15
-    iget-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/models/WordModels;->getTrial_ended()Ljava/lang/String;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->subscription:Ljava/lang/String;
-
-    goto :goto_2
-
-    .line 16
-    :cond_3
-    iget-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/models/WordModels;->getTv_mac_expired()Ljava/lang/String;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->subscription:Ljava/lang/String;
-
-    .line 17
-    :goto_2
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v2, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {v2}, Lcom/shadeed/ibopro/models/WordModels;->getTo_continue()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, " \u20ac"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->getPrice()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object p1, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/WordModels;->getVia_website()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/shadeed/ibopro/MainActivity;->description:Ljava/lang/String;
-
-    .line 18
-    iget-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->subscription:Ljava/lang/String;
-
-    const/4 v1, -0x1
-
-    invoke-direct {p0, v0, p1, v1}, Lcom/shadeed/ibopro/MainActivity;->showDescriptionDlgFragment(Ljava/lang/String;Ljava/lang/String;I)V
-
-    goto :goto_4
-
-    .line 19
-    :cond_4
-    :goto_3
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/AppInfoModel;->getResult()Ljava/util/List;
-
-    move-result-object p1
-
-    invoke-interface {p1}, Ljava/util/List;->size()I
-
-    move-result p1
-
-    if-lez p1, :cond_5
-
-    .line 20
     invoke-direct {p0}, Lcom/shadeed/ibopro/MainActivity;->loadingData()V
 
-    goto :goto_4
-
-    :cond_5
-    const-string p1, ""
-
-    .line 21
-    iput-object p1, p0, Lcom/shadeed/ibopro/MainActivity;->subscription:Ljava/lang/String;
-
-    .line 22
-    iget-object p1, p0, Lcom/shadeed/ibopro/MainActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {p1}, Lcom/shadeed/ibopro/models/WordModels;->getNo_playlist_description()Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/shadeed/ibopro/MainActivity;->description:Ljava/lang/String;
-
-    .line 23
-    iget-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->subscription:Ljava/lang/String;
-
-    invoke-direct {p0, v1, p1, v0}, Lcom/shadeed/ibopro/MainActivity;->showDescriptionDlgFragment(Ljava/lang/String;Ljava/lang/String;I)V
-
-    :goto_4
     return-void
 .end method
 
 .method private checkLocalStorageAccount()V
     .locals 7
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/MainActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
-
-    invoke-virtual {v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->getSharedPreferenceAppInfo()Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    move-result-object v1
-
-    iput-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    if-eqz v1, :cond_local_new
-
-    goto :cond_local_save
-
-    :cond_local_new
-    new-instance v1, Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    invoke-direct {v1}, Lcom/shadeed/ibopro/models/AppInfoModel;-><init>()V
-
-    new-instance v2, Ljava/util/ArrayList;
-
-    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
-
-    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel;->setResult(Ljava/util/List;)V
-
-    iput-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
-
-    :cond_local_save
-    const/4 v2, 0x2
-
-    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel;->setIs_trial(I)V
-
-    const/4 v2, 0x1
-
-    invoke-virtual {v1, v2}, Lcom/shadeed/ibopro/models/AppInfoModel;->setIs_google_pay(Z)V
-
-    iget-object v2, p0, Lcom/shadeed/ibopro/MainActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
-
-    invoke-virtual {v2, v1}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->setSharedPreferenceAppInfo(Lcom/shadeed/ibopro/models/AppInfoModel;)V
-
-    invoke-direct {p0}, Lcom/shadeed/ibopro/MainActivity;->loadingData()V
-
-    return-void
 
     .line 1
     invoke-static {}, Lcom/shadeed/ibopro/utils/Utils;->ReadFile()Ljava/lang/String;
@@ -954,49 +570,8 @@
 .end method
 
 .method private goToWebsite()V
-    .locals 3
+    .locals 0
 
-    return-void
-
-    .line 1
-    invoke-static {p0}, Lcom/shadeed/ibopro/helper/GetSharedInfo;->isTVDevice(Landroid/content/Context;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    .line 2
-    invoke-direct {p0}, Lcom/shadeed/ibopro/MainActivity;->finishApp()V
-
-    goto :goto_0
-
-    .line 3
-    :cond_0
-    :try_start_0
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "android.intent.action.VIEW"
-
-    const-string v2, ""
-
-    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v2
-
-    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    const v1, 0x10808000
-
-    .line 4
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    .line 5
-    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    :goto_0
     return-void
 .end method
 
@@ -1084,6 +659,38 @@
 
     iput-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->currentUrlModel:Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
 
+    invoke-virtual {v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getUrl()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v3, "username=&"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_not_empty_user
+
+    goto :cond_2
+
+    :cond_not_empty_user
+    iget-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->currentUrlModel:Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
+
+    invoke-virtual {v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getUrl()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v3, "password=&"
+
+    invoke-virtual {v1, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_placeholder_ok
+
+    goto :cond_2
+
+    :cond_placeholder_ok
     .line 5
     invoke-virtual {v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getUrl()Ljava/lang/String;
 

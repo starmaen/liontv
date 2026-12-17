@@ -472,14 +472,6 @@
 
     iput-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/ParentControlDlgFragment;->pin_code:Ljava/lang/String;
 
-    iget-object v1, p0, Lcom/shadeed/ibopro/dlgfragment/ParentControlDlgFragment;->sharedPreferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
-
-    invoke-virtual {v1, v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->setSharedPreferenceParentPassword(Ljava/lang/String;)V
-
-    invoke-virtual {p0}, Landroidx/fragment/app/DialogFragment;->dismiss()V
-
-    return-void
-
     .line 2
     iget-object v0, p0, Lcom/shadeed/ibopro/dlgfragment/ParentControlDlgFragment;->sharedPreferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
 

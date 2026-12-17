@@ -155,15 +155,7 @@
 
     sput-object v0, Lcom/shadeed/ibopro/apps/Constants;->add_group:Ljava/lang/String;
 
-    const v0, 0x16
-
-    new-array v0, v0, [B
-
-    fill-array-data v0, :array_10
-
-    invoke-static/range {v0 .. v0}, Lcn/beingyi/sckit/shell/stringencryptionv3/NativeBridge;->decrypt([B)Ljava/lang/String;
-
-    move-result-object v0
+    const-string v0, ""
 
     sput-object v0, Lcom/shadeed/ibopro/apps/Constants;->WEB_URL:Ljava/lang/String;
 
@@ -205,15 +197,55 @@
 
     sput-object v0, Lcom/shadeed/ibopro/apps/Constants;->xxx_vod_categories:Ljava/util/List;
 
-    const-string v1, "https://firebasegoogecube.funsh.net/api/auth"
+    const/16 v0, 0x30
+
+    const v1, 0x2c
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_13
+
+    invoke-static/range {v1 .. v1}, Lcn/beingyi/sckit/shell/stringencryptionv3/NativeBridge;->decrypt([B)Ljava/lang/String;
+
+    move-result-object v1
 
     sput-object v1, Lcom/shadeed/ibopro/apps/Constants;->second_response_url:Ljava/lang/String;
 
+    const v1, 0x2e
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_14
+
+    invoke-static/range {v1 .. v1}, Lcn/beingyi/sckit/shell/stringencryptionv3/NativeBridge;->decrypt([B)Ljava/lang/String;
+
+    move-result-object v1
+
     sput-object v1, Lcom/shadeed/ibopro/apps/Constants;->second_create_url:Ljava/lang/String;
+
+    const v1, 0x2e
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_15
+
+    invoke-static/range {v1 .. v1}, Lcn/beingyi/sckit/shell/stringencryptionv3/NativeBridge;->decrypt([B)Ljava/lang/String;
+
+    move-result-object v1
 
     sput-object v1, Lcom/shadeed/ibopro/apps/Constants;->second_delete_url:Ljava/lang/String;
 
     sput-object v1, Lcom/shadeed/ibopro/apps/Constants;->second_update_control:Ljava/lang/String;
+
+    const v1, 0x28
+
+    new-array v1, v1, [B
+
+    fill-array-data v1, :array_16
+
+    invoke-static/range {v1 .. v1}, Lcn/beingyi/sckit/shell/stringencryptionv3/NativeBridge;->decrypt([B)Ljava/lang/String;
+
+    move-result-object v1
 
     sput-object v1, Lcom/shadeed/ibopro/apps/Constants;->response_url:Ljava/lang/String;
 
@@ -1192,31 +1224,6 @@
 
     nop
 
-    :array_10
-    .array-data 1
-        0x68t
-        0x75t
-        0x76t
-        0x73t
-        0x77t
-        0x3ft
-        0x29t
-        0x28t
-        0x7ct
-        0x27t
-        0x67t
-        0x6et
-        0x23t
-        0x7et
-        0x66t
-        0x6et
-        0x74t
-        0x74t
-        0x77t
-        0x77t
-        0x60t
-        0x63t
-    .end array-data
 
     nop
 

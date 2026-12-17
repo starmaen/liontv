@@ -178,7 +178,6 @@
 .method private changePlaylistView()V
     .locals 2
 
-    .line 1
     iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
 
     invoke-virtual {v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->getSharedPreferenceAppInfo()Lcom/shadeed/ibopro/models/AppInfoModel;
@@ -187,17 +186,36 @@
 
     iput-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
 
-    .line 2
+    if-nez v0, :cond_cpv1
+
+    new-instance v0, Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    invoke-direct {v0}, Lcom/shadeed/ibopro/models/AppInfoModel;-><init>()V
+
+    iput-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    :cond_cpv1
     invoke-virtual {v0}, Lcom/shadeed/ibopro/models/AppInfoModel;->getResult()Ljava/util/List;
 
-    move-result-object v0
+    move-result-object v1
 
-    iput-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
+    if-nez v1, :cond_cpv2
 
-    .line 3
-    iget-object v1, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->portalAdapter:Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;
+    new-instance v1, Ljava/util/ArrayList;
 
-    invoke-virtual {v1, v0}, Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;->setData(Ljava/util/List;)V
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    :cond_cpv2
+    iput-object v1, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->urlModelList:Ljava/util/List;
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->portalAdapter:Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;
+
+    if-nez v0, :cond_cpv3
+
+    return-void
+
+    :cond_cpv3
+    invoke-virtual {v0, v1}, Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;->setData(Ljava/util/List;)V
 
     return-void
 .end method
@@ -916,89 +934,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const/16 v1, 0x8
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->btn_pay:Landroid/widget/Button;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->btn_web_site:Landroid/widget/Button;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->image_qr:Landroid/widget/ImageView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_scan_code:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_device_key:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->txt_device_key:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_mac_address:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->txt_mac_address:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_mac_trial:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_trial:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->notiTitle:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
-    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->notiContent:Landroid/widget/TextView;
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
-
     return-void
 .end method
 
 .method private synthetic lambda$initView$3(Landroid/view/View;)V
-    .locals 2
+    .locals 0
 
-    return-void
-
-    .line 1
-    :try_start_0
-    new-instance p1, Landroid/content/Intent;
-
-    const-string v0, "android.intent.action.VIEW"
-
-    const-string v1, ""
-
-    invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v1
-
-    invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    const v0, 0x10808000
-
-    .line 2
-    invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
-
-    .line 3
-    invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
     return-void
 .end method
 
@@ -1103,11 +1044,7 @@
 
     .line 1
     :cond_0
-    invoke-virtual {p2}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getIs_protected()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    invoke-static {p2}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->isProtected(Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;)Z
 
     move-result p1
 
@@ -1136,11 +1073,7 @@
 
     .line 4
     :cond_2
-    invoke-virtual {p2}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getIs_protected()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-virtual {p2, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    invoke-static {p2}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->isProtected(Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;)Z
 
     move-result p2
 
@@ -1550,8 +1483,6 @@
 # virtual methods
 .method public OnGetResponseResult(Lorg/json/JSONObject;I)V
     .locals 3
-
-    return-void
 
     if-eqz p1, :cond_1
 
@@ -2018,6 +1949,62 @@
     .line 18
     :cond_2
     invoke-direct {p0}, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->checkDescription()V
+
+    const/16 v1, 0x8
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->btn_pay:Landroid/widget/Button;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->btn_web_site:Landroid/widget/Button;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->image_qr:Landroid/widget/ImageView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_scan_code:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_device_key:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->txt_device_key:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_mac_address:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->txt_mac_address:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_mac_trial:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_trial:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->notiTitle:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->notiContent:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lcom/shadeed/ibopro/activities/ChangePlaylistActivity;->str_upload:Landroid/widget/TextView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    const/4 v1, 0x0
 
     .line 19
     new-instance p1, Lcom/shadeed/ibopro/adapter/PortalRecyclerAdapter;

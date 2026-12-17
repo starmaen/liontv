@@ -616,39 +616,49 @@
 .method public static getPlaylistPosition(Landroid/content/Context;)I
     .locals 1
 
-    .line 1
     new-instance v0, Lcom/shadeed/ibopro/helper/PreferenceHelper;
 
     invoke-direct {v0, p0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
 
-    .line 2
     invoke-virtual {v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->getSharedPreferenceAppInfo()Lcom/shadeed/ibopro/models/AppInfoModel;
 
     move-result-object p0
 
-    .line 3
+    if-nez p0, :cond_info
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_info
     invoke-virtual {v0}, Lcom/shadeed/ibopro/helper/PreferenceHelper;->getSharedPreferencePlaylistPosition()I
 
     move-result v0
 
-    .line 4
     invoke-virtual {p0}, Lcom/shadeed/ibopro/models/AppInfoModel;->getResult()Ljava/util/List;
 
     move-result-object p0
 
+    if-nez p0, :cond_list
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_list
     invoke-interface {p0}, Ljava/util/List;->size()I
 
     move-result p0
 
     add-int/lit8 p0, p0, -0x1
 
-    if-le v0, p0, :cond_0
+    if-le v0, p0, :cond_ok
 
     const/4 p0, 0x0
 
     return p0
 
-    :cond_0
+    :cond_ok
     return v0
 .end method
 
