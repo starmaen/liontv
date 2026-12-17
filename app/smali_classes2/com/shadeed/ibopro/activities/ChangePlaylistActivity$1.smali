@@ -80,7 +80,7 @@
 
     move-result v2
 
-    if-ge v1, v2, :cond_delpos
+    if-lt v1, v2, :cond_delpos
 
     const/4 v1, 0x0
 

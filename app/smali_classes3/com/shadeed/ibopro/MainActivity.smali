@@ -312,6 +312,8 @@
 
     if-eqz v0, :cond_3
 
+    invoke-static {v0}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->removePlaceholders(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+
     .line 8
     iget-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;
 
@@ -692,6 +694,8 @@
 
     :cond_placeholder_ok
     .line 5
+    iget-object v1, p0, Lcom/shadeed/ibopro/MainActivity;->currentUrlModel:Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
+
     invoke-virtual {v1}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getUrl()Ljava/lang/String;
 
     move-result-object v1
@@ -1007,6 +1011,10 @@
     check-cast p1, Lcom/shadeed/ibopro/models/AppInfoModel;
 
     iput-object p1, p0, Lcom/shadeed/ibopro/MainActivity;->appInfoModel:Lcom/shadeed/ibopro/models/AppInfoModel;
+
+    invoke-static {p1}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->restoreLocalPlaylists(Lcom/shadeed/ibopro/models/AppInfoModel;)V
+
+    invoke-static {p1}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->removePlaceholders(Lcom/shadeed/ibopro/models/AppInfoModel;)V
 
     .line 6
     iget-object p2, p0, Lcom/shadeed/ibopro/MainActivity;->preferenceHelper:Lcom/shadeed/ibopro/helper/PreferenceHelper;

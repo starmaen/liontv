@@ -361,13 +361,7 @@
 
     check-cast v3, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;
 
-    invoke-virtual {v3}, Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;->getIs_protected()Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v4, "1"
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    invoke-static {v3}, Lcom/shadeed/ibopro/utils/PlaylistUtil;->isProtected(Lcom/shadeed/ibopro/models/AppInfoModel$UrlModel;)Z
 
     move-result v3
 

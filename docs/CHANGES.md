@@ -34,3 +34,12 @@
 
 - `SettingActivity.initView`: إخفاء زر الدفع، زر دفع التلفزيون، وعنوان MAC.
 - `SettingActivity.showTVDeviceDlgFragment` و `OnGetResponseResult`: أُلغيا.
+
+## إصلاحات نسخة 2026-12-17 (إصلاح الإغلاق عند الفتح)
+
+- `MainActivity.loadingData`: إصلاح خطأ في نوع السجل (v1) كان يسبب فشل التحقق من الكلاس وإغلاق التطبيق فوراً عند الإقلاع.
+- `PortalRecyclerAdapter.onBindViewHolder`: فحص null-safe لحقل `is_protected` للقوائم المحلية (كان يسبب انهياراً عند عرض القوائم المضافة).
+- `MainActivity.OnGetResponseResult` و `checkLocalStorageAccount`: استرجاع القوائم المحفوظة محلياً بعد رد السيرفر، وحذف القائمة الافتراضية الفارغة (Login) من المخزون حتى لا تُستبدل قوائم المستخدم عند كل تشغيل.
+- `PlaylistUtil`: إضافة `restoreLocalPlaylists` و `removePlaceholders`.
+- `ChangePlaylistActivity$1`: تصحيح شرط إعادة ضبط موضع القائمة بعد الحذف.
+- `BaseActivity$1`: إزالة فحص حالة الحساب (Active/Expired) عند الدخول بقائمة Xtream.

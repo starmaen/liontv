@@ -206,36 +206,6 @@
 
     move-result p1
 
-    if-nez p1, :cond_1
-
-    .line 4
-    iget-object p1, p0, Lcom/shadeed/ibopro/apps/BaseActivity$1;->this$0:Lcom/shadeed/ibopro/apps/BaseActivity;
-
-    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object p1
-
-    iget-object p2, p0, Lcom/shadeed/ibopro/apps/BaseActivity$1;->this$0:Lcom/shadeed/ibopro/apps/BaseActivity;
-
-    iget-object p2, p2, Lcom/shadeed/ibopro/apps/BaseActivity;->wordModels:Lcom/shadeed/ibopro/models/WordModels;
-
-    invoke-virtual {p2}, Lcom/shadeed/ibopro/models/WordModels;->getAccount_expired()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 5
-    iget-object p1, p0, Lcom/shadeed/ibopro/apps/BaseActivity$1;->this$0:Lcom/shadeed/ibopro/apps/BaseActivity;
-
-    invoke-virtual {p1, v1}, Lcom/shadeed/ibopro/apps/BaseActivity;->doNextTask(Z)V
-
-    return-void
-
     .line 6
     :cond_1
     iget-object p1, p0, Lcom/shadeed/ibopro/apps/BaseActivity$1;->this$0:Lcom/shadeed/ibopro/apps/BaseActivity;
